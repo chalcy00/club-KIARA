@@ -1,1 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>クラブキアラ 管理画面</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
 
+<header>
+  ✦ CLUB KIARA
+  <a href="/">申込ページ</a>
+</header>
+
+<main class="admin">
+
+<section class="panel" id="auth">
+  <p class="eyebrow">ADMIN LOGIN</p>
+  <h1>運営スタッフ専用ログイン</h1>
+  <p class="muted">
+    登録済みのメールアドレスとパスワードを入力してください。
+  </p>
+
+  <form id="login">
+    <label>メールアドレス
+      <input name="email" type="email"
+        autocomplete="username"
+        required maxlength="254">
+    </label>
+
+    <label>パスワード
+      <input name="password" type="password"
+        autocomplete="current-password"
+        required minlength="20" maxlength="128">
+    </label>
+
+    <button>ログイン</button>
+  </form>
+
+  <details>
+    <summary>初回のアカウント登録（主催者用）</summary>
+
+    <form id="setup">
+      <label>管理者メールアドレス
+        <input name="email" type="email"
+          autocomplete="username"
+          required maxlength="254">
+      </label>
+
+      <label>初期設定キー
+        <input name="setupKey" type="password"
+          required autocomplete="off"
+          maxlength="256">
+      </label>
+
+      <label>新しいパスワード（20文字以上）
+        <input name="password" type="password"
+          autocomplete="new-password"
+          required minlength="20" maxlength="128">
+      </label>
+
+      <button type="button" class="secondary" id="generate">
+        安全なランダムパスワードを生成
+      </button>
+
+      <p class="muted">
+        生成したパスワードは登録前にパスワードマネージャー等に保存してください。
+      </p>
+
+      <button>アカウントを登録</button>
+    </form>
+  </details>
+
+  <p id="message" role="status"></p>
+</section>
+
+<section class="panel" id="dashboard" hidden>
+  <h1>主催者専用・申込一覧</h1>
+  <p id="status"></p>
+  <p id="stats"></p>
+
+  <button id="csv">CSV出力</button>
+  <button id="logout" class="secondary">ログアウト</button>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>受付番号</th>
+          <th>名前</th>
+          <th>メール</th>
+          <th>参加枠</th>
+          <th>升</th>
+          <th>金額</th>
+          <th>備考</th>
+          <th>受付日時</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<script src="/admin.js" defer></script>
+</body>
+</html>
