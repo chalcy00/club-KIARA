@@ -1,1 +1,41 @@
+ <!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>クラブキアラ 管理画面</title>
+<link rel="stylesheet" href="/style.css">
 
+<header>
+  ✦ CLUB KIARA
+  <a href="/">申込ページ</a>
+</header>
+
+<main class="admin">
+  <section class="panel">
+    <h1>主催者専用・申込一覧</h1>
+    <p id="status">読み込み中…</p>
+    <p id="stats"></p>
+    <button id="csv" hidden>CSV出力</button>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>受付番号</th>
+            <th>名前</th>
+            <th>メール</th>
+            <th>参加枠</th>
+            <th>升</th>
+            <th>金額</th>
+            <th>備考</th>
+            <th>受付日時</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="/admin.js" defer></script>
+</html>
