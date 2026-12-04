@@ -21,7 +21,19 @@ async function authRoute(req,env,url){
  const raw=await req.text();if(raw.length>4096)return fail(413,'入力が長すぎます');let v;try{v=JSON.parse(raw)}catch{return fail(400,'入力形式が正しくありません')}
  const email=typeof v?.email==='string'?v.email.trim().toLowerCase():'';const p=v?.password;if(email.length>254||!passwordOK(p))return fail(400,'メールと20文字以上のパスワードを確認してください');
  if(url.pathname==='/api/admin/setup'){
-  const setup=env.ADMIN_SETUP_KEY;if(typeof setup!=='string'||setup.length<24||typeof v.setupKey!=='string'||v.setupKey.length>256||!equal(await digest(setup),await digest(v.setupKey))||!allowed(env,email))return fail(403,'初期設定が許可されていません');
+  const setup = env.ADMIN_SETUP_KEY;
+
+if (typeof setup !== 'string' || setup.length < 24)
+  return fail(403, 'E01: 初期設定キーのサーバー設定エラー');
+
+if (typeof v.setupKey !== 'string' || v.setupKey.length > 256)
+  return fail(403, 'E02: 初期設定キーの入力形式エラー');
+
+if (!equal(await digest(setup), await digest(v.setupKey)))
+  return fail(403, 'E03: 初期設定キーが一致しません');
+
+if (!allowed(env, email))
+  return fail(403, 'E04: 管理者メールアドレスが許可されていません');
   const salt=randomHex(16),hash=await passwordHash(p,salt);const r=await env.DB.prepare('INSERT INTO admin_accounts(email,salt,password_hash,created_at) VALUES(?,?,?,?) ON CONFLICT(email) DO NOTHING').bind(email,salt,hash,Date.now()).run();if(!r.meta.changes)return fail(409,'既に登録済みです');return json({ok:true},201);
  }
  if(url.pathname!=='/api/admin/login')return fail(404,'Not found');
