@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';
+import worker,{amount,valid,csvCell} from '../public/_worker.js';
+for(const p of [[true,false],[false,true],[true,true]])for(const m of [true,false])assert.equal(amount({part1:p[0],part2:p[1],bringMasu:m}),p.filter(Boolean).length*(m?8000:10000));
+const v={id:'12345678-1234-1234-1234-123456789abc',name:'Test',email:'test@example.invalid',part1:true,part2:false,bringMasu:false,note:'',website:''};assert(valid(v));assert(!valid({...v,part1:false}));assert(!valid({...v,website:'spam'}));assert.equal(csvCell('=1+1'),'"\'=1+1"');assert.equal((await worker.fetch(new Request('https://example.invalid/api/admin/registrations'),{})).status,403);assert.equal((await worker.fetch(new Request('https://example.invalid/api/registrations',{method:'POST'}),{})).status,403);console.log('Checks passed');
