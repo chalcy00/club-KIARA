@@ -115,6 +115,14 @@ const vamosEvent = (() => {
     return hit.results[0].hits<=60;
   }
   const closed=env=>env.VAMOS_CLOSED==='1' || Date.now()>=Date.parse('2027-01-16T18:00:00+09:00');
+  async function availability(req,env) {
+    if(req.method!=='GET')return error('送信方法をご確認ください。',405);
+    if(closed(env))return response({open:false});
+    await ensureTables(env.DB);
+    // Check the actual table without reading or creating any guest records.
+    await env.DB.prepare(`SELECT 1 FROM ${table} LIMIT 0`).all();
+    return response({open:true});
+  }
   async function submit(req,env,url) {
     if(req.method!=='POST')return error('送信方法をご確認ください。',405);
     if(req.headers.get('Origin')!==url.origin || !/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))
@@ -168,6 +176,7 @@ const vamosEvent = (() => {
   async function handleEvent(req,env,url) {
     const path=url.pathname;
     if(path===base.slice(0,-1)||path===base+'admin')return Response.redirect(url.origin+path+'/'+url.search,308);
+    if(path===base+'api/availability')return await availability(req,env);
     if(path===base+'api/entries')return await submit(req,env,url);
     if(path===base+'api/roster')return await roster(req,env,url);
     if(path.startsWith(base+'api/'))return error('このページはありません。',404);

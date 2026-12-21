@@ -173,16 +173,42 @@ function reset() {
   pendingEntry=null;
   displayAttendance();
 }
-let backFocus;
+let backFocus, availabilityCheck;
+const singleNotice=one('#single-notice');
+singleNotice.setAttribute('role','status');
+async function checkAvailability(){
+  availabilityCheck?.abort();
+  const ctl=availabilityCheck=new AbortController();
+  const timeout=setTimeout(()=>ctl.abort(),9000);
+  singleNotice.textContent='お一人ずつご応募ください。';
+  const current=()=>availabilityCheck===ctl && dialog.open && !busy && !one('#edit').hidden;
+  try{
+    const res=await fetch('./api/availability',{cache:'no-store',credentials:'omit',redirect:'error',signal:ctl.signal});
+    if(!res.ok)throw new Error();
+    const status=await res.json();
+    if(typeof status.open!=='boolean')throw new Error();
+    if(!current())return;
+    if(status.open){
+      singleNotice.textContent='受付中です。お一人ずつご応募ください。';
+    }else{
+      form.hidden=true;
+      heading.textContent='応募受付は終了しました';
+      heading.focus();
+    }
+  }catch{
+    if(current())singleNotice.textContent='受付状況を確認できませんでした。時間をおいて、もう一度お試しください。';
+  }finally{clearTimeout(timeout)}
+}
 all('[data-open]').forEach(b=>b.addEventListener('click',()=>{
   backFocus = b.closest('nav') && menuButton.offsetWidth ? menuButton : b;
   reset();
   dialog.showModal();
   step(0);
+  checkAvailability();
   playback();
 }));
 one('#close').addEventListener('click',()=>{if(!busy)dialog.close()});
-dialog.addEventListener('close',()=>{reset();step(0);playback();backFocus?.focus({preventScroll:true})});
+dialog.addEventListener('close',()=>{availabilityCheck?.abort();reset();step(0);playback();backFocus?.focus({preventScroll:true})});
 dialog.addEventListener('click',e=>{
   if(busy || e.target !== dialog) return;
   const r=dialog.getBoundingClientRect();
