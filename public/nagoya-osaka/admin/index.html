@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <meta name="theme-color" content="#ffe0eb">
+  <title>運営用集計｜アルツバ遠征オフ会</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/wing.svg">
+  <link rel="stylesheet" href="../main.css">
+  <link rel="stylesheet" href="./staff.css">
+  <script src="./staff.js" defer></script>
+</head>
+<body>
+  <main id="summary">
+    <header class="staff-head">
+      <a href="../" aria-label="オフ会の応募ページへ"><img src="../assets/artemis-logo.png" alt="アルテミスの翼"></a>
+      <div class="sheet-heading">
+        <span lang="en">NAGOYA ＆ OSAKA</span>
+        <h1 tabindex="-1">運営用集計</h1>
+        <p><span>アルツバ遠征オフ会</span><span>2027年1月16日（土）</span></p>
+      </div>
+    </header>
+    <p id="notice" role="status" aria-live="polite">ログイン状態を確認しています…</p>
+    <form id="staff-login" class="sheet" method="post" hidden>
+      <h2>運営スタッフ専用ログイン</h2>
+      <p>クラブキアラと共通の運営アカウントでログインしてください。</p>
+      <label for="email">メールアドレス</label>
+      <input id="email" type="email" autocomplete="username" autocapitalize="off" maxlength="254" required>
+      <label for="password">パスワード</label>
+      <input id="password" type="password" autocomplete="current-password" maxlength="256" required>
+      <button type="submit" class="primary">ログイン</button>
+    </form>
+    <div class="sheet" id="dashboard" hidden>
+      <div class="actions"><p id="updated"></p><button class="text-button" id="refresh" type="button">再読み込み</button><button class="text-button" id="logout" type="button">ログアウト</button></div>
+      <dl class="totals">
+        <div><dt>参加人数</dt><dd id="total-people">0名</dd></div>
+        <div><dt>参加費合計（目安）</dt><dd id="total-amount">¥0</dd></div>
+      </dl>
+      <table>
+        <thead><tr><th scope="col">区分</th><th scope="col">人数</th><th scope="col">参加費</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">通常</th><td id="normal-count"></td><td id="normal-total"></td></tr>
+          <tr><th scope="row">カード利用</th><td id="card-count"></td><td id="card-total"></td></tr>
+        </tbody>
+      </table>
+      <section class="guest-list" aria-labelledby="guest-title">
+        <div class="guest-top"><h3 id="guest-title">応募者一覧</h3><span id="guest-count" role="status"></span></div>
+        <div class="guest-tools" hidden>
+          <label class="guest-search">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="guest-query" placeholder="ニックネーム・XのIDで検索" aria-label="ニックネーム・XのIDで検索" autocomplete="off" spellcheck="false" maxlength="60">
+          </label>
+          <div class="member-choice">
+            <select id="guest-filter" aria-label="お目当てのメンバーで絞り込み">
+              <option value="">すべてのメンバー</option>
+            </select>
+          </div>
+        </div>
+        <table id="guest-table" aria-labelledby="guest-title" hidden>
+          <thead><tr><th scope="col">ニックネーム</th><th scope="col">XのID</th><th scope="col">お目当てのメンバー</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-list" id="no-guests">まだ応募はありません。</p>
+      </section>
+      <details id="member-results">
+        <summary>お目当てのメンバー別人数</summary>
+        <dl id="by-member"></dl>
+      </details>
+
+      <p class="staff-help">検索や絞り込み中も、人数と金額は全応募の合計です。席配置や公式Xからのご連絡にお使いください。</p>
+    </div>
+    <p class="staff-back"><a href="../">応募ページを開く</a></p>
+  </main>
+</body>
+</html>

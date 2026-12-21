@@ -1,1 +1,1 @@
-{"version":1,"include":["/api/*"],"exclude":[]}
+{"version":1,"include":["/api/*","/nagoya-osaka","/nagoya-osaka/*"],"exclude":[]}

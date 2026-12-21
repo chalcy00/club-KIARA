@@ -1,0 +1,29 @@
+body{min-height:100vh;background:radial-gradient(ellipse at 20% -10%,#ffd4e8,transparent 58%),linear-gradient(135deg,#ffdeea,#e8d4ff);padding:clamp(10px,4vw,46px) 0}
+#summary{width:min(94vw,850px);margin:0 auto;}
+#summary .sheet{background:linear-gradient(145deg,#fff6fa,#ffeaf5 55%,#f4eaff);border:1px solid #fff9;margin:1.1rem auto;border-radius:20px;box-shadow:0 12px 40px #65396218;padding-inline:clamp(14px,3vw,36px)}
+.staff-head{position:relative;isolation:isolate;padding:1.25rem .6rem 1rem;border-radius:20px;background:#f3c9ef url('../assets/satin.webp') center/cover;box-shadow:0 8px 40px #65396217;border:1px solid #fff9}
+.staff-head img{width:160px;margin:0 auto .9rem;opacity:.87;filter:brightness(0) saturate(100%) invert(11%) sepia(32%) saturate(4400%) hue-rotate(285deg)}
+.staff-head .sheet-heading>span{font-size:.74rem;color:#73375c;margin-bottom:.4rem}
+.staff-head h1{font-size:clamp(1.4rem,4vw,1.8rem);letter-spacing:.09em;line-height:1.35}
+#staff-login{max-width:460px}
+#staff-login h2{text-align:center;font-size:1.17rem;letter-spacing:.025em}
+#staff-login p,.staff-help,#updated{font-size:.905rem;color:#704059;margin:.6rem 0;line-height:1.8}
+#notice{text-align:center;color:#8e124c;font-weight:700;font-size:.95rem;padding:.8rem 1rem;max-width:32rem;margin:1rem auto;background:#fff7f9c7;border-radius:12px}
+#notice:empty{display:none}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .85rem;margin:-.6rem 0 .85rem}
+.actions p{flex:1}
+.actions .text-button{margin:0;padding:.25rem 0}
+.staff-back{text-align:center}
+.staff-back a{font-size:.94rem;text-decoration:underline;text-underline-offset:.3rem;color:var(--plum)}
+#summary #guest-table .ref{display:block;font:normal .77rem/1.62 system-ui,sans-serif;color:#704464;letter-spacing:.01em}
+#summary #guest-table .plan{display:block;font-size:.875rem;color:#76415f}
+#dashboard .guest-top>h3{margin-right:auto}
+#summary .guest-tools select{height:100%}
+@media(max-width:600px){
+ #summary .staff-head .sheet-heading p{font-size:.86rem;margin-top:.62rem;column-gap:.25rem}
+ #updated{min-width:100%;margin-bottom:0}
+ .actions{justify-content:space-between}
+ .staff-head img{width:130px}
+ #dashboard #guest-table td:first-child{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .6em}
+ #dashboard #guest-table td .plan{display:block;margin-top:.1rem}
+}
