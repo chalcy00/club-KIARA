@@ -330,26 +330,27 @@ nav a,.date-line,.route{ text-shadow:none }
 .nav-apply:hover{background:#b32350;border-color:#b32350;color:white}
 .menu-trigger{border-color:#9aafc7;background:transparent}
 .menu-trigger span{background:var(--ink)}
-.gallery{position:relative;isolation:isolate;overflow:hidden;background:#f4e0f9;height:clamp(30vw,min(37.4vw,59svh),42vw);touch-action:pan-y pinch-zoom}
+.gallery{position:relative;isolation:isolate;overflow:hidden;background:#f4e0f9;height:clamp(30vw,59svh,33vw);touch-action:pan-y pinch-zoom}
 .scenery{z-index:0}
 .gallery .city img{object-position:66% 52%}
 .gallery .rail img{object-position:68% 63%}
 .gallery .river img{object-position:78% 56%}
 .view:not(.group-view)::after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,rgba(5,19,44,.74))}
-.group-view{background:radial-gradient(ellipse 29% 69% at 49% 47%,#e9f1ff 43%,#e4eafa 72%,transparent 96%),linear-gradient(116deg,#ff9dbc 0%,#ffd7e4 28%,#ecdffd 63%,#dfaeeb 78%,#b8afff)}
-.photo-space{position:absolute;inset:0;container-type:size;display:grid;place-items:center}
-.photo-space img{position:relative;inset:auto;object-fit:contain;width:min(53cqw,143cqh);height:auto;transform-origin:50% 50%;margin-right:2.8%;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 94%,transparent),linear-gradient(0deg,transparent,#000 6%,#000 99.5%,transparent);mask-composite:intersect}
+.group-view{background:linear-gradient(156deg,#f2f7fa,#edf4fc 26%,#e7ebf6 74%,#e0e0ed)}
+.photo-space{position:absolute;inset:0;container-type:size;display:flex;align-items:center;justify-content:center}
+/* Fit the full 3:1 lineup between the diagonals. Fade only the studio backdrop. */
+.photo-space img{position:relative;inset:auto;left:-.65%;flex:none;max-width:none;width:78%;height:auto;object-fit:contain;transform-origin:center;mask-image:linear-gradient(transparent,#000 2.6%,#000 97.5%,transparent)}
 .slope,.slope::before,.slope::after{position:absolute;inset:0}
 .slope::before,.slope::after{content:""}
 .slope::before{background:linear-gradient(145deg,#fff6ca,#ffaccc 23%,#fffce2 37%,#edbeff 66%,#ffc5dc 86%,#ffe9c8)}
 .slope img{width:33%;inset:0;object-position:100% 50%;transform-origin:60% 50%}
-.slope-left{clip-path:polygon(0 0,32.5% 0,16.5% 100%,0 100%)}
-.slope-right{clip-path:polygon(87% 0,100% 0,100% 100%,71% 100%)}
+.slope-left{clip-path:polygon(0 0,25.3% 0,14.5% 100%,0 100%)}
+.slope-right{clip-path:polygon(90% 0,100% 0,100% 100%,79.2% 100%)}
 .slope-right img{left:auto;right:0}
 .slope-left::after{background:linear-gradient(180deg,#0219425e,transparent 39%,transparent 60%,#041836bc)}
 .slope-right::after{background:linear-gradient(0deg,#011638ab,transparent 50%)}
-.slope-left img,.slope-left::after{clip-path:polygon(0 0,calc(100% - 1.5%) 0,calc(100% - 50%) 100%,0 100%);width:32.35%}
-.slope-right img,.slope-right::after{width:29.3%;inset:0 0 0 auto;clip-path:polygon(57.6% 0,100% 0,100% 100%,3% 100%)}
+.slope-left img,.slope-left::after{clip-path:polygon(0 0,97.6% 0,54.95% 100%,0 100%);width:25.3%}
+.slope-right img,.slope-right::after{width:20.8%;inset:0 0 0 auto;clip-path:polygon(54.8% 0,100% 0,100% 100%,2.9% 100%)}
 .city-label{position:absolute;z-index:2;font:italic 400 clamp(1.7rem,3.4vw,4.4rem)/1.2 Bodoni,serif;color:white;letter-spacing:.02em;text-shadow:0 2px 10px #07153780}
 .slope-left .city-label{top:6%;left:3.5vw}
 .slope-right .city-label{bottom:7%;right:3.5vw}
@@ -377,7 +378,7 @@ nav a,.date-line,.route{ text-shadow:none }
 .date-line i{background:#9b6689}
 .lead .primary{box-shadow:0 8px 28px #bd246646;margin-top:clamp(20px,2.5vw,38px)}
 @media(min-width:761px) and (max-aspect-ratio:1/1){
- .gallery{height:48vw}
+ .gallery{height:36vw}
  .lead{gap:6.5vw;padding-block:6vw}
  .identity h1{width:38vw}
  .date-line{font-size:1.78vw;column-gap:.76em}
@@ -386,6 +387,12 @@ nav a,.date-line,.route{ text-shadow:none }
  .lead{gap:5vw}
  .date-line{column-gap:.76em}
  .bottom-bar{left:1.6vw}
+}
+/* Keep the controls legible where the new diagonal meets the photo. */
+@media(min-width:761px) and (max-width:1120px), (min-width:610px) and (max-width:760px) and (orientation:landscape){
+ .is-cover .bottom-bar{left:1vw}
+ .is-cover .player{padding:0 4px;border-radius:24px;background:#16233ebd}
+ .is-cover .shot{width:min(3.1vw,23px)}
 }
 @media(max-width:760px){
  .topbar{height:67px}
@@ -399,8 +406,8 @@ nav a,.date-line,.route{ text-shadow:none }
  .lead .primary{min-width:unset;width:95%;max-width:320px;font-size:.96rem;padding:.86em .65em;margin-top:1rem}
 }
 @media(max-width:609px), (max-width:760px) and (orientation:portrait){
- .gallery{height:min(112vw,max(53svh,92vw),630px)}
- .photo-space img{width:min(98cqw,85.8cqh);margin:0;top:1.45%}
+ .gallery{height:clamp(88vw,45svh,96vw)}
+ .photo-space img{width:min(128%,146cqh);left:-2.45%}
  .slope-left{clip-path:polygon(0 0,100% 0,100% 10%,0 26%)}
  .slope-right{clip-path:polygon(0 90%,100% 74%,100% 100%,0 100%)}
  .slope-left img,.slope-left::after{width:100%;height:26%;clip-path:polygon(0 0,100% 0,100% 35%,0 97%)}
