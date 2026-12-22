@@ -6,9 +6,8 @@ const refresh=select('#refresh');
 const yen=n=>'¥'+n.toLocaleString('ja-JP');
 const members=[
   'アテナ・シオリ','ペルセウス・ツカサちゃん','カシオペア・キアラ','ユニコーン・リョーカ',
-  'ヴィエルジュ・ミユ','セリナ・エンジェル','ミナミ・ナオ','アクエリアス・イオリ'
+  'ヴィエルジュ・ミユ','セリナ・エンジェル','アクエリアス・イオリ'
 ];
-for(const name of members)filter.add(new Option(name,name));
 query.placeholder='ニックネーム・XのID・受付番号';
 query.setAttribute('aria-label','ニックネーム・XのID・受付番号で検索');
 const normalize=v=>v.normalize('NFKC').trim().toLowerCase();
@@ -55,6 +54,10 @@ function renderTotals(){
   select('#total-people').textContent=allRows.length+'名';
   select('#total-amount').textContent=yen(totals[0].amount+totals[1].amount);
   const list=select('#by-member');
+  // Older choices stay searchable only when they occur in saved entries.
+  const selected=filter.value;
+  filter.replaceChildren(filter.options[0],...Array.from(counts.keys(),n=>new Option(n,n)));
+  filter.value=counts.has(selected)?selected:'';
   list.replaceChildren();
   for(const [label,n] of counts){write(list,'dt',label);write(list,'dd',n+'名')}
   renderList();

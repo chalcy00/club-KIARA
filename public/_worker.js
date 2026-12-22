@@ -57,7 +57,7 @@ const vamosEvent = (() => {
   const base = '/nagoya-osaka/';
   const members = [
     'アテナ・シオリ','ペルセウス・ツカサちゃん','カシオペア・キアラ','ユニコーン・リョーカ',
-    'ヴィエルジュ・ミユ','セリナ・エンジェル','ミナミ・ナオ','アクエリアス・イオリ'
+    'ヴィエルジュ・ミユ','セリナ・エンジェル','アクエリアス・イオリ'
   ];
   const table = 'artsuba_nagoya_20270116';
   const rates = [16000,6000];
@@ -92,7 +92,7 @@ const vamosEvent = (() => {
   function parseEntry(v) {
     if(!v || typeof v!=='object' || v.attending!==true || typeof v.usingCard!=='boolean'
         || !['id','nick','email','handle','member','message'].every(k=>typeof v[k]==='string')
-        || !uuid.test(v.id) || !members.includes(v.member) || v.website) return null;
+        || !uuid.test(v.id) || !v.member || v.member.length>60 || v.website) return null;
     const nick=v.nick.trim(), email=v.email.trim(), handle=v.handle.trim().replace(/^[@＠]/u,'');
     const message=v.message.trim();
     if(!nick || nick.length>40 || /[\x00-\x1f\x7f]/.test(nick) || email.length>254
@@ -121,7 +121,7 @@ const vamosEvent = (() => {
     await ensureTables(env.DB);
     // Check the actual table without reading or creating any guest records.
     await env.DB.prepare(`SELECT 1 FROM ${table} LIMIT 0`).all();
-    return response({open:true});
+    return response({open:true,members});
   }
   async function submit(req,env,url) {
     if(req.method!=='POST')return error('送信方法をご確認ください。',405);
@@ -154,6 +154,8 @@ const vamosEvent = (() => {
       return response({receipt:row.receipt,amount:row.amount});
     };
     if(closed(env))return await previous() || error('このオフ会の応募受付は終了しました。',410);
+    // A previously accepted request keeps its receipt, even if the choices have changed.
+    if(!members.includes(member))return await previous() || error('このメンバーは現在選択できません。「入力内容を修正する」から別のメンバーをお選びください。');
     const receipt='VA-'+crypto.randomUUID().replaceAll('-','').slice(0,14).toUpperCase();
     const record=await db.prepare(`INSERT INTO ${table}
         (request_id,receipt,nick,email,handle,member,message,card,amount,received_at)

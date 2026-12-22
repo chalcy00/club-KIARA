@@ -176,6 +176,15 @@ function reset() {
 let backFocus, availabilityCheck;
 const singleNotice=one('#single-notice');
 singleNotice.setAttribute('role','status');
+function refreshMemberOptions(names){
+  if(!Array.isArray(names) || !names.length || !names.every(n=>typeof n==='string' && n.trim()))return;
+  const list=Array.from(new Set(names));
+  if(member.length===list.length+1 && list.every((n,i)=>member.options[i+1].value===n))return;
+  const chosen=member.value;
+  member.replaceChildren(member.options[0],...list.map(n=>new Option(n,n)));
+  member.value=list.includes(chosen)?chosen:'';
+  if(chosen && !member.value)error(member,'お目当てのメンバーを選び直してください。');
+}
 async function checkAvailability(){
   availabilityCheck?.abort();
   const ctl=availabilityCheck=new AbortController();
@@ -189,6 +198,7 @@ async function checkAvailability(){
     if(typeof status.open!=='boolean')throw new Error();
     if(!current())return;
     if(status.open){
+      refreshMemberOptions(status.members);
       singleNotice.textContent='受付中です。お一人ずつご応募ください。';
     }else{
       form.hidden=true;
